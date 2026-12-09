@@ -1,0 +1,50 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
+    <NoStdLib>true</NoStdLib>
+    <AssemblyName>MultiEnchant</AssemblyName>
+    <RootNamespace>MultiEnchant</RootNamespace>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <Sts2GameDir Condition="'$(Sts2GameDir)' == ''">D:\SteamLibrary\steamapps\common\Slay the Spire 2</Sts2GameDir>
+    <Sts2DataDir>$(Sts2GameDir)\data_sts2_windows_x86_64</Sts2DataDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="$(Sts2DataDir)\System.Private.CoreLib.dll" Private="false" />
+    <Reference Include="$(Sts2DataDir)\System.Runtime.dll" Private="false" />
+    <Reference Include="$(Sts2DataDir)\System.Collections.dll" Private="false" />
+    <Reference Include="$(Sts2DataDir)\System.Linq.dll" Private="false" />
+    <Reference Include="$(Sts2DataDir)\System.Console.dll" Private="false" />
+    <Reference Include="$(Sts2DataDir)\System.Text.Json.dll" Private="false" />
+    <Reference Include="$(Sts2DataDir)\System.Memory.dll" Private="false" />
+    <Reference Include="$(Sts2DataDir)\System.Reflection.Primitives.dll" Private="false" />
+    <Reference Include="$(Sts2DataDir)\System.Reflection.Emit.ILGeneration.dll" Private="false" />
+    <Reference Include="$(Sts2DataDir)\netstandard.dll" Private="false" />
+    <Reference Include="$(Sts2DataDir)\mscorlib.dll" Private="false" />
+    <Reference Include="$(Sts2DataDir)\GodotSharp.dll" Private="false" />
+    <Reference Include="$(Sts2DataDir)\sts2.dll" Private="false" />
+    <Reference Include="$(Sts2DataDir)\0Harmony.dll" Private="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Runtime.Versioning.TargetFrameworkAttribute">
+      <_Parameter1>.NETCoreApp,Version=v9.0</_Parameter1>
+      <FrameworkDisplayName>.NET 9.0</FrameworkDisplayName>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="MultiEnchant.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+</Project>

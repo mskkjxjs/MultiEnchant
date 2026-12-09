@@ -1,0 +1,12 @@
+{
+  "id": "MultiEnchant",
+  "name": "多重附魔 (MultiEnchant)",
+  "author": "mskkjxjs",
+  "description": "允许同一张卡牌反复附加多个附魔，支持不同附魔共存与同类数值附魔叠加，并在卡面左侧完整显示所有附魔图标与状态。",
+  "version": "1.0.0",
+  "min_game_version": "0.114.0",
+  "has_pck": false,
+  "has_dll": true,
+  "dependencies": [],
+  "affects_gameplay": true
+}
