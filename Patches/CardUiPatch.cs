@@ -26,7 +26,7 @@ internal sealed class ExtraEnchantTabState
     {
         public required Control Root;
         public required TextureRect Icon;
-        public required MegaLabel Label;
+        public required Label Label;
         public ShaderMaterial? Shader;
     }
 }
@@ -202,8 +202,19 @@ internal static class CardUiHelper
                 var ench = extras[i];
                 tab.Root.Visible = true;
                 tab.Root.Position = basePos + new Vector2(0f, step * (i + 1));
+                tab.Root.Scale = primaryTab.Scale;
+                tab.Root.Rotation = primaryTab.Rotation;
+                tab.Root.ZIndex = primaryTab.ZIndex;
                 tab.Icon.Texture = ench.Icon;
-                tab.Label.SetTextAutoSize(ench.DisplayAmount.ToString());
+                string amountText = ench.DisplayAmount.ToString();
+                if (tab.Label is MegaLabel megaLabel)
+                {
+                    megaLabel.SetTextAutoSize(amountText);
+                }
+                else
+                {
+                    tab.Label.Text = amountText;
+                }
                 tab.Label.Visible = ench.ShowAmount;
                 ApplyStatusVisual(tab, ench.Status);
             }
@@ -231,8 +242,9 @@ internal static class CardUiHelper
     {
         try
         {
-            if (primaryTab.Duplicate(0) is not Control clone)
+            if (primaryTab.Duplicate((int)Node.DuplicateFlags.Scripts) is not Control clone)
             {
+                Log.Warn($"[{ModEntry.ModId}] Duplicate primary enchantment tab returned non-Control.");
                 return null;
             }
 
@@ -250,9 +262,10 @@ internal static class CardUiHelper
             }
 
             var icon = clone.GetNodeOrNull<TextureRect>("Icon");
-            var label = clone.GetNodeOrNull<MegaLabel>("Label");
+            var label = clone.GetNodeOrNull<Label>("Label");
             if (icon == null || label == null)
             {
+                Log.Warn($"[{ModEntry.ModId}] Cloned enchantment tab missing child nodes (icon={icon != null}, label={label != null}).");
                 clone.QueueFree();
                 return null;
             }

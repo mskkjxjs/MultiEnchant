@@ -77,6 +77,16 @@ internal static class ModelIdSerializationCachePatch
     private static readonly PropertyInfo? PropertyIdBitSizeProp =
         AccessTools.Property(typeof(ModelIdSerializationCache), nameof(ModelIdSerializationCache.PropertyIdBitSize));
 
+    public static bool IsKnownPropertyName(string? name)
+    {
+        if (string.IsNullOrEmpty(name))
+        {
+            return false;
+        }
+
+        return PropNameToNetIdField?.GetValue(null) is Dictionary<string, int> map && map.ContainsKey(name);
+    }
+
     [HarmonyPostfix]
     private static void Postfix()
     {
@@ -194,6 +204,43 @@ internal static class CardFromSerializablePatch
         catch (Exception ex)
         {
             Log.Error($"[{ModEntry.ModId}] 反序列化额外附魔失败 ({__result.Id}): {ex}");
+        }
+    }
+}
+
+[HarmonyPatch(typeof(SavedProperties), nameof(SavedProperties.Serialize))]
+internal static class SavedPropertiesPacketSerializeGuardPatch
+{
+    [HarmonyPrefix]
+    private static void Prefix(SavedProperties __instance)
+    {
+        PruneUnknown(ref __instance.ints);
+        PruneUnknown(ref __instance.intArrays);
+        PruneUnknown(ref __instance.bools);
+        PruneUnknown(ref __instance.modelIds);
+        PruneUnknown(ref __instance.cards);
+        PruneUnknown(ref __instance.cardArrays);
+        PruneUnknown(ref __instance.strings);
+    }
+
+    private static void PruneUnknown<T>(ref List<SavedProperties.SavedProperty<T>>? list)
+    {
+        if (list == null || list.Count == 0)
+        {
+            return;
+        }
+
+        for (int i = list.Count - 1; i >= 0; i--)
+        {
+            if (!ModelIdSerializationCachePatch.IsKnownPropertyName(list[i].name))
+            {
+                list.RemoveAt(i);
+            }
+        }
+
+        if (list.Count == 0)
+        {
+            list = null;
         }
     }
 }
